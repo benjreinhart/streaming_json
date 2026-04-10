@@ -140,7 +140,7 @@ defmodule StreamingJSON.Lexer.Chunk do
   end
 
   defp to_value(input, len, chunks) do
-    :erlang.iolist_to_binary([chunks, binary_part(input, 0, len)])
+    :erlang.iolist_to_binary([chunks | binary_part(input, 0, len)])
   end
 
   defp hex_digits_to_int(d1, d2, d3, d4) do
