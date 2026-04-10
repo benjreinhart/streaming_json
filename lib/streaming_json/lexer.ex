@@ -73,7 +73,7 @@ defmodule StreamingJSON.Lexer do
   end
 
   defp do_lex(<<char, rest::binary>>, tokens) when is_whitespace(char) do
-    do_lex(consume_whitespace(rest), tokens)
+    skip_whitespace(rest, tokens)
   end
 
   defp do_lex(<<char, _rest::binary>>, _tokens) do
@@ -128,11 +128,11 @@ defmodule StreamingJSON.Lexer do
     error
   end
 
-  defp consume_whitespace(<<char, rest::binary>>) when is_whitespace(char) do
-    consume_whitespace(rest)
+  defp skip_whitespace(<<char, rest::binary>>, tokens) when is_whitespace(char) do
+    skip_whitespace(rest, tokens)
   end
 
-  defp consume_whitespace(input) do
-    input
+  defp skip_whitespace(input, tokens) do
+    do_lex(input, tokens)
   end
 end
